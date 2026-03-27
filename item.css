@@ -1,0 +1,93 @@
+/* Item Dashboard Styles */
+.item-dashboard {
+    padding: 30px;
+    background: rgba(20, 25, 40, 0.9);
+    border-top: 3px solid rgb(199, 153, 37);
+    color: white;
+}
+.ult, .item-dashboard {
+    transition: all 0.5s ease;
+}
+.item-category {
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+}
+
+.item-category h3 {
+    color: rgb(199, 153, 37);
+    border-bottom: 1px solid #444;
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.category-bonus {
+    font-size: 0.8em;
+    color: #aaa;
+}
+
+.item-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.item-card {
+    background: rgba(30, 41, 59, 0.7);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(199, 153, 37, 0.3);
+}
+
+.item-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.equip-btn {
+    transition: all 0.3s ease;
+    background-color: rgb(199, 153, 37);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.equip-btn:hover {
+    background-color: rgb(160, 120, 20);
+}
+
+.stats-display {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.stat-meter {
+    margin: 15px 0;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    margin: 0 10px;
+}
+
+.equipped-items {
+    margin-top: 20px;
+}

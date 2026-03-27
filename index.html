@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="design.css">
+        <link rel="stylesheet" href="item.css">
+        <link rel="stylesheet" href="auth.css">
+        <link rel="stylesheet" href="profile.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Bona+Nova+SC:ital,wght@0,400;0,700;1,400&family=Macondo&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+        <!--<img src="icons8-people-85.png" alt="Stat" class="logo">-->
+        <title>Item Stat Calculator</title>
+    </head>
+
+    <header>
+        <div class="header-top">
+            <div class="firstnav">
+                <p>Follow us:</p>
+                <img src="Picture/icons8-facebook-50.png" alt="facebook" class="ffb">
+                <img src="Picture/icons8-instagram-50.png" alt="insta" class="ins">
+                <img src="Picture/icons8-twitter-50.png" alt="twit" class="twit">
+            </div>
+        </div>
+
+        <div class="header-main">
+            <div class="itemstat">
+                <h2>Stat <span style="color:rgb(199, 153, 37);">Calculator</span></h2>
+            </div>
+            <nav class="ots">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Games</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Updates</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="login">
+                <button class="log">LogIn/Register</button>
+            </div>
+        </div>
+        
+        <div class="ult" id="heroSection">
+            <h1>Ultimate Stat</h1>
+            <h2>Calculator</h2>
+            <h2>Join us now</h2>
+            <button id="signupBtn">Sign Up</button>
+        </div>
+    </header>
+
+    <body>
+        <!-- Profile Stats Section (Shown after login/signup) -->
+        <div class="profile-section" id="profileSection" style="display:none;">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="../itemCalculator/Picture/pubg_avatar.png" alt="Profile Avatar">
+                </div>
+                <div class="profile-info">
+                    <h2>Welcome, <span id="profileUsername">Player</span>!</h2>
+                    <div class="experience-bar">
+                        <label>Experience:</label>
+                        <progress id="playerExperience" value="0" max="100"></progress>
+                        <span>Beginner</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat-box">
+                    <h3>Character Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Health:</span>
+                        <div class="stat-bar">
+                            <div class="stat-value" id="playerHealth">100</div>
+                            <progress id="playerHealthProgress" value="100" max="200"></progress>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Stamina:</span>
+                        <div class="stat-bar">
+                            <div class="stat-value" id="playerStamina">100</div>
+                            <progress id="playerStaminaProgress" value="100" max="200"></progress>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Armor:</span>
+                        <div class="stat-bar">
+                            <div class="stat-value" id="playerArmor">10</div>
+                            <progress id="playerArmorProgress" value="10" max="600"></progress>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Damage:</span>
+                        <div class="stat-bar">
+                            <div class="stat-value" id="playerDamage">20</div>
+                            <progress id="playerDamageProgress" value="20" max="600"></progress>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="option">
+            <button id="continueToInventory" class="action-btn">Continue to <span style="color:rgb(199, 153, 37);">Inventory</span></button>
+            <!-- New Button to see stats and go to dashboard -->
+            <button id="seeStatsAndDashboard" class="action-btn">See Your <span style="color:rgb(199, 153, 37);">Stat</span></button>
+        </div>
+
+        <!-- Protected Content (Visible After Login) -->
+        <div class="item-dashboard" id="itemDashboard" style="display:none;">
+            <div class="inventory-container">
+                <!-- Helmet  -->
+                <div class="item-category">
+                    <h3>Helmets <span class="category-bonus">Armor Bonus: +50</span></h3>
+                    <div class="item-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Vest  -->
+                <div class="item-category">
+                    <h3>Vests <span class="category-bonus">Protection: +30%</span></h3>
+                    <div class="item-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Weapons  -->
+                <div class="item-category">
+                    <h3>Weapons <span class="category-bonus">Damage Multiplier</span></h3>
+                    <div class="item-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!--Explosion -->
+                <div class="item-category">
+                    <h3>Throwable <span class="category-bonus">Explosion</span></h3>
+                    <div class="item-grid">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <button id="submitSelectionButton">Submit</button>
+                
+            </div>
+
+            <!-- Stats Display -->      
+            <!--<div class="stats-display">                                        -->
+            <!--   <h3>Your Current Stats</h3>                                     -->
+            <!--   <div class="stat-meter">                                        -->
+            <!--        <label>Total Armor:</label>                                -->
+            <!--        <progress value="0" max="500"></progress>                  -->
+            <!--        <span id="totalArmor">0</span>                             -->
+            <!--    </div>                                                         -->
+            <!--    <div class="stat-meter damage-meter">                          -->
+            <!--        <label>Total Damage:</label>                               -->
+            <!--        <progress value="0" max="300"></progress>                  -->
+            <!--        <span id="totalDamage">0</span>                            -->
+            <!--    </div>                                                         -->
+            <!--    <div class="equipped-items">                                   -->
+            <!--        <h4>Equipped Items:</h4>                                   -->
+            <!--        <ul id="equippedList">                                     -->
+            <!--            <!-- Will be populated by JavaScript                 -->
+            <!--        </ul>                                                       -->
+            <!--    </div>                                                          -->
+            <!--    <button id="saveLoadout" class="save-btn">Save Loadout</button> -->
+            <!--</div>-->
+        </div>
+
+        <div class="section">
+            <div class="cards">
+              <div class="card">
+                <p><strong>Introduction</strong> to our <span style="color:rgb(199, 153, 37);">Game-based</span></p>
+                <h3>This web page allows user to equip item</h3>
+                <p>calulatated based on item.</p>
+                <br><br>
+                <br><br>
+                <a href="#">READ MORE »</a>
+              </div>
+              <div class="card">
+                <p><strong>Objective</strong> <span style="color:rgb(199, 153, 37);">Game-based Application</span></p>
+                <h4>To develop a system that calculates the total stats of equipped items.</h4>
+                <p>To manage the inventory of a user efficiency.</p>
+                <p>To provide a seamless and interactive user experience for game – based item management. </p>
+                <a href="#">READ MORE »</a>
+              </div>
+              <div class="card">
+                <p><strong>Key</strong> <span style="color:rgb(199, 153, 37)">Features</span></p>
+                <h3>User Profile Management</h3>
+                <p>Item inventory</p>
+                <p>Equip system</p>
+                <p>stat calculation</p>
+                <br><br>
+                <a href="#">READ MORE »</a>
+              </div>
+            </div>
+          </div>
+
+          
+        <section class="totka">
+          <p>Stay Tuned <br>for the next update of this <br> game-based application</p>
+        </section>
+
+        <div class="aside">
+            <nav class="navii">
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Games</a></li>
+                    <li><a href="#">Reviews</a></li>
+                    <li><a href="#">Updates</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="social-icons">
+            <img src="Picture/icons8-facebook-50.png" alt="facebook" class="fb">
+            <img src="Picture/icons8-instagram-50.png" alt="insta" class="insta">
+            <img src="Picture/icons8-twitter-50.png" alt="twit" class="twitter">
+        </div>
+
+        <!-- Login Modal -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeLogin">&times;</span>
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <input type="email" name="email" placeholder="Email" required><br>
+                    <input type="password" name="password" placeholder="Password" required><br>
+                    <div class="form-error" id="loginError"></div>
+                    <button type="submit">Login</button>
+                </form>
+                <p class="modal-footer">Don't have an account? <a href="#" id="switchToSignup">Sign up</a></p>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div id="signupModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeSignup">&times;</span>
+                <h2>Sign Up</h2>
+                <form id="signupForm">
+                    <input type="text" name="username" placeholder="Username" required><br>
+                    <input type="email" name="email" placeholder="Email" required><br>
+                    <input type="password" name="password" placeholder="Password" required><br>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required><br>
+                    <div class="form-error" id="signupError"></div>
+                    <button type="submit">Register</button>
+                </form>
+                <p class="modal-footer">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+            </div>
+        </div>
+
+    </body>
+    <footer>
+        <h3>&copy; Dipatuan, Norodin, Dericho.</h3>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</html>
